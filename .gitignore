@@ -1,0 +1,23 @@
+# CMake
+/build/
+/out/
+/tests/Testing/
+CMakeUserPresets.json
+
+# vcpkg
+/vcpkg_installed/
+
+# IDE
+.vs/
+.vscode/*
+
+# Build and compiler output
+*.obj
+*.o
+*.pdb
+*.dll
+*.exe
+*.lib
+*.a
+*.so
+

@@ -1,0 +1,8 @@
+{
+  "name": "functiondb",
+  "version-string": "0.1.0",
+  "description": "Experimental database for function-based similarity search",
+  "dependencies": [
+    "gtest"
+  ]
+}

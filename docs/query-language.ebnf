@@ -1,0 +1,79 @@
+(* Compact grammar for the query syntax implemented by FunctionDB.
+   Created with AI assistance.
+   Parameter tokens are semantically allowed only in REGISTER FUNCTION bodies,
+   and their indexes must be consecutive starting at p0.
+   See query-language.md for token descriptions, behavior, and examples. *)
+
+query                    = select-statement
+                         | insert-statement
+                         | delete-statement
+                         | register-function-statement ;
+
+select-statement         = "SELECT", function-list, { select-modifier }, ";" ;
+function-list            = function-expression
+                         | "{", function-expression,
+                           { ",", function-expression }, "}" ;
+function-expression     = identifier, [ parameter-list ]
+                         | expression, [ parameter-list ] ;
+
+select-modifier          = similarity-option
+                         | topk-option
+                         | upper-threshold-option
+                         | lower-threshold-option
+                         | where-clause ;
+similarity-option        = error-option | score-option | aggregation-option ;
+error-option             = "ERROR", ( "NONE" | "ABSOLUTE" | "SQUARED" ) ;
+score-option             = "SCORE", ( "NONE" | "INVERSEONEPLUS" ) ;
+aggregation-option       = "AGGREGATION", ( "SUM" | "MEAN" | "MAXIMUM" | "MINIMUM" ) ;
+topk-option              = "TOPK", integer, [ ( "ASC" | "DESC" ) ] ;
+upper-threshold-option   = "UPPERTHRESHOLD", number ;
+lower-threshold-option   = "LOWERTHRESHOLD", number ;
+where-clause             = "WHERE", predicate ;
+
+insert-statement         = "INSERT", data-point,
+                           { ",", data-point }, ";" ;
+delete-statement         = "DELETE", integer, { ",", integer }, ";" ;
+register-function-statement
+                         = "REGISTER", "FUNCTION", expression,
+                           { similarity-option }, identifier, ";" ;
+
+data-point               = "[", number-list, "]" ;
+parameter-list           = "(", number-list, ")" ;
+number-list              = number, { ",", number } ;
+
+expression               = product, { ( "+" | "-" ), product } ;
+product                  = exponent, { ( "*" | "/" ), exponent } ;
+exponent                 = primary, [ "^", exponent ] ;
+primary                  = "-", primary
+                         | unsigned-number
+                         | variable
+                         | parameter
+                         | "(", expression, ")" ;
+
+predicate                = or-expression ;
+or-expression            = and-expression, { "OR", and-expression } ;
+and-expression           = unary-predicate, { "AND", unary-predicate } ;
+unary-predicate          = [ "NOT" ], predicate-primary ;
+predicate-primary        = comparison
+                         | "(", predicate, ")" ;
+comparison               = expression, comparison-operator, expression ;
+comparison-operator      = ">" | "<" | ">=" | "<=" | "==" ;
+
+variable                 = "x", integer ;
+parameter                = "p", integer ;
+identifier               = identifier-start, { identifier-character } ;
+identifier-start         = letter | "_" ;
+identifier-character     = letter | digit | "_" ;
+integer                  = digit, { digit } ;
+number                   = [ "-" ], unsigned-number ;
+unsigned-number          = integer, [ ".", { digit } ] ;
+letter                   = "A" | "B" | "C" | "D" | "E" | "F" | "G"
+                         | "H" | "I" | "J" | "K" | "L" | "M" | "N"
+                         | "O" | "P" | "Q" | "R" | "S" | "T" | "U"
+                         | "V" | "W" | "X" | "Y" | "Z"
+                         | "a" | "b" | "c" | "d" | "e" | "f" | "g"
+                         | "h" | "i" | "j" | "k" | "l" | "m" | "n"
+                         | "o" | "p" | "q" | "r" | "s" | "t" | "u"
+                         | "v" | "w" | "x" | "y" | "z" ;
+digit                    = "0" | "1" | "2" | "3" | "4"
+                         | "5" | "6" | "7" | "8" | "9" ;
