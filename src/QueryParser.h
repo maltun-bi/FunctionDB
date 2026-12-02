@@ -9,16 +9,17 @@
 
 class QueryParser {
   public:
-    QueryParser(std::size_t dimension, std::vector<QueryToken> tokens)
-        : dimension_(dimension), tokens_(std::move(tokens)) {}
+    QueryParser(std::size_t dimension, std::vector<QueryToken> tokens, std::string query)
+        : dimension_(dimension), tokens_(std::move(tokens)), query_(std::move(query)) {}
 
     QueryAST parse();
 
   private:
+    QueryAST queryAST_;
     std::vector<QueryToken> tokens_;
+    std::string query_;
     std::size_t dimension_;
     std::size_t currentIndex_ = 0;
-    QueryAST queryAST_;
 
     const QueryToken &current() const;
     const QueryToken &advance();

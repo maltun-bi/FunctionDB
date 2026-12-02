@@ -40,7 +40,7 @@ std::optional<DataPoint> FunctionDB::getPointID(uint64_t id) const {
 }
 
 void FunctionDB::registerFunction(std::string name, SimilarityFunction function,
-                                  std::size_t parameterCount) {
+                                  std::size_t parameterCount, std::optional<std::string> query) {
     if (name.empty()) {
         throw std::invalid_argument("Function name must not be empty");
     }
@@ -49,8 +49,8 @@ void FunctionDB::registerFunction(std::string name, SimilarityFunction function,
         throw std::invalid_argument("Similarity function must not be empty");
     }
 
-    auto [_, inserted] =
-        functions_.emplace(name, RegisteredFunction{function, parameterCount, false});
+    auto [_, inserted] = functions_.emplace(
+        name, RegisteredFunction{std::move(function), parameterCount, false, std::move(query)});
 
     if (!inserted) {
         throw std::invalid_argument("A function with this name is already registered");
@@ -70,7 +70,7 @@ Query FunctionDB::search() { return Query(*this); }
 
 std::optional<std::vector<SearchResult>> FunctionDB::executeQuery(std::string queryText) {
     QueryTokenizer tokenizer;
-    QueryParser parser(dimension_, tokenizer.tokenize(queryText));
+    QueryParser parser(dimension_, tokenizer.tokenize(queryText), queryText);
     QueryExecutor executor(parser.parse(), *this);
 
     return executor.execute();

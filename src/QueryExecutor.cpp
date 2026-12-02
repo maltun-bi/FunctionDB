@@ -76,7 +76,8 @@ void QueryExecutor::executeRegisterFunction() {
     SimilarityFunction function =
         applySimilarityOptions(registerFuncAST.similarityOptions, builder);
 
-    database_.registerFunction(registerFuncAST.name, function, registerFuncAST.parameterCount);
+    database_.registerFunction(registerFuncAST.name, std::move(function),
+                               registerFuncAST.parameterCount, std::move(registerFuncAST.query));
 }
 
 void QueryExecutor::executeDelete() {

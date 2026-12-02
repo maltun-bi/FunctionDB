@@ -16,6 +16,7 @@ struct RegisteredFunction {
     SimilarityFunction function;
     std::size_t parameterCount;
     bool builtIn;
+    std::optional<std::string> registrationQuery;
 };
 
 class FunctionDB {
@@ -39,8 +40,8 @@ class FunctionDB {
     const std::vector<DataPoint> &getPointsAll() const;
     std::optional<DataPoint> getPointID(uint64_t id) const;
 
-    void registerFunction(std::string name, SimilarityFunction function,
-                          std::size_t parameterCount);
+    void registerFunction(std::string name, SimilarityFunction function, std::size_t parameterCount,
+                          std::optional<std::string> query = std::nullopt);
 
     const RegisteredFunction *findFunction(const std::string &name) const;
 

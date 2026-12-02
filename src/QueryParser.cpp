@@ -175,6 +175,7 @@ void QueryParser::parseRegister() {
     }
 
     registerAST.name = expect(TokenType::Identifier).word;
+    registerAST.query = std::move(query_);
 
     expect(TokenType::End);
 

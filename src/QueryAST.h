@@ -113,6 +113,7 @@ struct RegisterFunctionStatementAST {
     std::size_t parameterCount = 0;
     ExpressionPtr body;
     SimilarityOptionsAST similarityOptions;
+    std::string query;
 };
 
 struct QueryAST {
