@@ -6,6 +6,9 @@
 #include "QueryTokenizer.h"
 #include <algorithm>
 #include <stdexcept>
+#include <unordered_set>
+
+std::uint64_t FunctionDB::getCounter() const { return idCounter_; }
 
 std::size_t FunctionDB::getDimension() const { return dimension_; }
 
@@ -16,6 +19,25 @@ void FunctionDB::insert(std::vector<double> point) {
     }
 
     points_.push_back({point, idCounter_++});
+}
+
+void FunctionDB::restoreDataPoints(std::vector<DataPoint> points, std::uint64_t counter) {
+    if (idCounter_ != 0 || !points_.empty()) {
+        throw std::invalid_argument("Data points can only be restored into an empty FunctionDB");
+    }
+
+    std::unordered_set<std::uint64_t> ids;
+    for (const DataPoint &point : points) {
+        if (point.values.size() != dimension_) {
+            throw std::invalid_argument("DataPoint dimension does not match database dimension");
+        }
+        if (point.id >= counter || !ids.insert(point.id).second) {
+            throw std::invalid_argument("Invalid or duplicate DataPoint ID");
+        }
+    }
+
+    points_ = std::move(points);
+    idCounter_ = counter;
 }
 
 void FunctionDB::deletePoint(std::size_t id) {
@@ -64,6 +86,10 @@ const RegisteredFunction *FunctionDB::findFunction(const std::string &name) cons
     }
 
     return &iterator->second;
+}
+
+const std::unordered_map<std::string, RegisteredFunction> &FunctionDB::getFunctions() const {
+    return functions_;
 }
 
 Query FunctionDB::search() { return Query(*this); }

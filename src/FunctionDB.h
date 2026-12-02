@@ -32,9 +32,11 @@ class FunctionDB {
         registerBuiltInFunctions();
     }
 
+    std::uint64_t getCounter() const;
     std::size_t getDimension() const;
 
     void insert(std::vector<double> point);
+    void restoreDataPoints(std::vector<DataPoint> points, std::uint64_t counter);
     void deletePoint(std::size_t id);
 
     const std::vector<DataPoint> &getPointsAll() const;
@@ -44,6 +46,8 @@ class FunctionDB {
                           std::optional<std::string> query = std::nullopt);
 
     const RegisteredFunction *findFunction(const std::string &name) const;
+
+    const std::unordered_map<std::string, RegisteredFunction> &getFunctions() const;
 
     Query search();
 

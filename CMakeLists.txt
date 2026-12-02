@@ -17,6 +17,7 @@ add_library(FunctionDB
     src/QueryTokenizer.cpp
     src/PredicateBuilder.cpp
     src/QueryExecutor.cpp
+    src/FileHandler.cpp
 
     src/FunctionDB.h
     src/Query.h
@@ -31,6 +32,7 @@ add_library(FunctionDB
     src/QueryParser.h
     src/QueryAST.h
     src/QueryExecutor.h
+    src/FileHandler.h
 )
 add_library(FunctionDB::FunctionDB ALIAS FunctionDB)
 
@@ -43,6 +45,8 @@ target_include_directories(FunctionDB
 )
 
 add_executable(FunctionDBApp src/main.cpp)
+find_package(nlohmann_json CONFIG REQUIRED)
+target_link_libraries(FunctionDB PUBLIC nlohmann_json::nlohmann_json)
 target_link_libraries(FunctionDBApp PRIVATE FunctionDB::FunctionDB)
 
 if(FUNCTIONDB_BUILD_TESTS)
