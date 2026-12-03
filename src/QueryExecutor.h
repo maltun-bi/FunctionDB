@@ -3,6 +3,10 @@
 #include "FunctionDB.h"
 #include "QueryAST.h"
 
+#include <optional>
+#include <utility>
+#include <vector>
+
 class QueryExecutor {
 
   public:

@@ -2,6 +2,9 @@
 
 #include "SimilarityBuilder.h"
 
+#include <stdexcept>
+#include <vector>
+
 TEST(SimilarityBuilder, RejectsBuildWithoutResidual) {
     SimilarityBuilder builder;
 

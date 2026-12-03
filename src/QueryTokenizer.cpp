@@ -2,6 +2,7 @@
 #include <cctype>
 #include <stdexcept>
 #include <unordered_map>
+#include <utility>
 
 unsigned char QueryTokenizer::currentChar() const {
     return static_cast<unsigned char>(query_[index_]);

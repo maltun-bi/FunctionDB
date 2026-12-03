@@ -2,6 +2,9 @@
 
 #include "FunctionDB.h"
 
+#include <stdexcept>
+#include <vector>
+
 TEST(FunctionDB, InsertsAndRetrievesPointById) {
     FunctionDB database(2);
     database.insert({1.0, 2.0});

@@ -2,6 +2,8 @@
 #include "FunctionDB.h"
 #include "PredicateBuilder.h"
 #include <cmath>
+#include <stdexcept>
+#include <utility>
 #include <variant>
 #include <vector>
 

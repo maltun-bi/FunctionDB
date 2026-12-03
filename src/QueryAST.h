@@ -1,6 +1,6 @@
 #pragma once
 
-#include "DataPoint.h"
+#include "Query.h"
 #include "SimilarityBuilder.h"
 
 #include <cstddef>

@@ -5,6 +5,9 @@
 
 #include <cmath>
 #include <limits>
+#include <optional>
+#include <stdexcept>
+#include <vector>
 
 TEST(Query, ZeroMAEReturnsPerfectScoreForZeroPoint) {
     FunctionDB database(3);

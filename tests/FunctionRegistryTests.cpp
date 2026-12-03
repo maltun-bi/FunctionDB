@@ -2,6 +2,9 @@
 
 #include "FunctionDB.h"
 
+#include <stdexcept>
+#include <vector>
+
 TEST(FunctionRegistry, RejectsEmptyFunctionName) {
     FunctionDB database(2);
 

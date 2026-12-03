@@ -1,7 +1,6 @@
 #pragma once
 #include <cstddef>
 #include <string>
-#include <utility>
 
 #define QUERY_KEYWORDS(X)                                                                          \
     X(Select, "SELECT")                                                                            \

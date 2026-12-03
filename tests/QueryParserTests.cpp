@@ -4,8 +4,10 @@
 #include "QueryParser.h"
 #include "QueryTokenizer.h"
 
+#include <cstddef>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace {
 

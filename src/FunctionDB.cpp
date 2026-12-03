@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <stdexcept>
 #include <unordered_set>
+#include <utility>
 
 std::uint64_t FunctionDB::getCounter() const { return idCounter_; }
 

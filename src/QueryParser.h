@@ -1,9 +1,9 @@
 #pragma once
 
-#include "FunctionDB.h"
 #include "QueryAST.h"
 #include "QueryToken.h"
 #include <cstddef>
+#include <string>
 #include <utility>
 #include <vector>
 

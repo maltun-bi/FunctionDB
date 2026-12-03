@@ -1,5 +1,6 @@
 #include <PredicateBuilder.h>
 #include <algorithm>
+#include <utility>
 
 PredicateFunction allOf(std::vector<PredicateFunction> predicates) {
     return [predicates = std::move(predicates)](const DataPoint &point) {

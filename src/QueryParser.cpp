@@ -2,8 +2,14 @@
 #include "ParserError.h"
 #include "QueryToken.h"
 #include "SimilarityBuilder.h"
+#include <algorithm>
 #include <charconv>
+#include <memory>
 #include <stdexcept>
+#include <string>
+#include <system_error>
+#include <utility>
+#include <vector>
 
 const QueryToken &QueryParser::current() const {
     if (currentIndex_ >= tokens_.size()) {
