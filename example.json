@@ -1,0 +1,45 @@
+{
+    "DataPoints": {
+        "DataPoint 0": [
+            1.0,
+            1.0
+        ],
+        "DataPoint 1": [
+            2.0,
+            4.0
+        ],
+        "DataPoint 2": [
+            3.0,
+            9.0
+        ],
+        "DataPoint 3": [
+            1.0,
+            2.0
+        ],
+        "DataPoint 4": [
+            2.0,
+            3.0
+        ],
+        "DataPoint 5": [
+            5.0,
+            3.0
+        ],
+        "DataPoint 6": [
+            6.0,
+            10.0
+        ],
+        "DataPoint 7": [
+            9.0,
+            1.0
+        ],
+        "DataPoint 8": [
+            0.0,
+            3.0
+        ]
+    },
+    "Dimension": 2,
+    "Functions": {
+        "parabel": "Register Function x0^2 - x1 ERROR Absolute Score InverseOnePlus parabel;"
+    },
+    "ID Counter": 9
+}

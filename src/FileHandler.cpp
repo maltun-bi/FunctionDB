@@ -103,3 +103,10 @@ void FileHandler::load(FunctionDB &db, const std::filesystem::path &path) {
     loadDataPoints(db, path);
     loadFunction(db, path);
 }
+
+FunctionDB FileHandler::load(const std::filesystem::path &path) {
+    const json jsonFile = readJsonFile(path);
+    FunctionDB db(jsonFile.at("Dimension").get<std::size_t>());
+    load(db, path);
+    return db;
+}
