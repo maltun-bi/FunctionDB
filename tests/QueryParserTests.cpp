@@ -14,7 +14,7 @@ namespace {
 QueryAST parseQuery(std::string query, std::size_t dimension = 3) {
     QueryTokenizer tokenizer;
     auto tokens = tokenizer.tokenize(query);
-    return QueryParser(dimension, std::move(tokens)).parse();
+    return QueryParser(dimension, std::move(tokens), query).parse();
 }
 
 const ExpressionAST &asExpression(const ExpressionPtr &expression) { return *expression; }
