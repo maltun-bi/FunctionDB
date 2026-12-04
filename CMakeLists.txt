@@ -55,6 +55,7 @@ if(FUNCTIONDB_BUILD_TESTS)
     find_package(GTest CONFIG REQUIRED)
 
     add_executable(FunctionDBTests
+        tests/FileHandlerTests.cpp
         tests/FunctionDBTests.cpp
         tests/FunctionRegistryTests.cpp
         tests/PredicateBuilderTests.cpp
