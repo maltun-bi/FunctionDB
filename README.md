@@ -63,3 +63,20 @@ cmake --build --preset tests
 ctest --preset tests
 ```
 
+## File persistence
+
+Save a database to a JSON file and load it later with `FileHandler`:
+
+```cpp
+#include "FileHandler.h"
+
+FunctionDB database(2);
+database.insert({1.0, 2.0});
+
+FileHandler::save(database, "points.json");
+FunctionDB loaded = FileHandler::load("points.json");
+```
+
+See the [file persistence guide](docs/file-persistence.md) for the console
+commands.
+
