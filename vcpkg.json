@@ -4,6 +4,7 @@
   "description": "Experimental database for function-based similarity search",
   "dependencies": [
     "gtest",
-    "nlohmann-json"
+    "nlohmann-json",
+    "pybind11"
   ]
 }

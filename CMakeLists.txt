@@ -7,6 +7,7 @@ project(FunctionDB
 )
 
 option(FUNCTIONDB_BUILD_TESTS "Build FunctionDB tests" OFF)
+option(FUNCTIONDB_BUILD_PYTHON "Build Python bindings" OFF)
 
 add_library(FunctionDB
     src/FunctionDB.cpp
@@ -48,6 +49,16 @@ add_executable(FunctionDBApp src/main.cpp)
 find_package(nlohmann_json CONFIG REQUIRED)
 target_link_libraries(FunctionDB PUBLIC nlohmann_json::nlohmann_json)
 target_link_libraries(FunctionDBApp PRIVATE FunctionDB::FunctionDB)
+
+if(FUNCTIONDB_BUILD_PYTHON)
+    find_package(pybind11 CONFIG REQUIRED)
+
+    pybind11_add_module(functiondb
+        bindings/python/module.cpp
+    )
+
+    target_link_libraries(functiondb PRIVATE FunctionDB::FunctionDB)
+endif()
 
 if(FUNCTIONDB_BUILD_TESTS)
     enable_testing()
