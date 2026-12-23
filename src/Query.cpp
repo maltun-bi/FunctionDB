@@ -31,13 +31,14 @@ Query &Query::lowerThreshold(double value) {
     return *this;
 }
 
-Query &Query::topK(std::size_t count, std::optional<Order> order) {
+Query &Query::topK(std::size_t count) {
     topK_ = count;
+    return *this;
+}
 
-    if (order) {
-        order_ = *order;
-    }
-
+Query &Query::orderBy(OrderField field, Order order) {
+    orderField_ = field;
+    order_ = order;
     return *this;
 }
 
@@ -124,21 +125,23 @@ std::vector<SearchResult> Query::execute() {
         results.push_back(SearchResult(point, score));
     }
 
-    if (topK_) {
-
-        auto orderingMethod = [this](const SearchResult &a, const SearchResult &b) {
+    if (topK_ || orderField_) {
+        const OrderField field = orderField_.value_or(OrderField::Score);
+        auto orderingMethod = [this, field](const SearchResult &a, const SearchResult &b) {
             switch (order_) {
             case Order::Descending:
-                return a.score_ > b.score_;
+                return field == OrderField::Id ? a.point_.id > b.point_.id
+                                               : a.score_ > b.score_;
             case Order::Ascending:
-                return a.score_ < b.score_;
+                return field == OrderField::Id ? a.point_.id < b.point_.id
+                                               : a.score_ < b.score_;
             }
             return false;
         };
 
         std::sort(results.begin(), results.end(), orderingMethod);
 
-        if (results.size() > *topK_) {
+        if (topK_ && results.size() > *topK_) {
             results.erase(results.begin() + *topK_, results.end());
         }
     }

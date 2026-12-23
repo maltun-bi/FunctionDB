@@ -32,7 +32,7 @@ allowed in a `REGISTER FUNCTION` body, where indexes must be consecutive from
 | --- | --- | --- |
 | Statements | `SELECT`, `INSERT`, `DELETE`, `REGISTER`, `FUNCTION` | Search, add or delete data, or register a function. |
 | Filtering | `WHERE`, `AND`, `OR`, `NOT` | Filter search results with predicates. |
-| Result limits and order | `TOPK`, `ASC`, `DESC`, `UPPERTHRESHOLD`, `LOWERTHRESHOLD` | Limit results by count or score and choose the `TOPK` ordering. |
+| Result limits and order | `TOPK`, `ORDER`, `ID`, `SCORE`, `ASC`, `DESC`, `UPPERTHRESHOLD`, `LOWERTHRESHOLD` | Limit results and choose a result ordering. |
 | Error metric | `ERROR`, `NONE`, `ABSOLUTE`, `SQUARED` | Choose residual error. |
 | Aggregation | `AGGREGATION`, `SUM`, `MEAN`, `MAXIMUM`, `MINIMUM`  | Combine errors from selected residuals. |
 | Score mapping | `SCORE`, `NONE`, `INVERSEONEPLUS` | Map aggregate error to a similarity score. |
@@ -49,20 +49,24 @@ use coordinates; registered functions can be called with numeric parameters.
 When a list is used, each selected result contributes a residual to the
 similarity calculation.
 
-`TOPK` keeps at most the requested number of results. Add `ASC` or `DESC` after
-the count to choose the ordering. `ASC` sorts from the lowest score to the
-highest and is the default; `DESC` sorts from the highest score to the lowest.
+`TOPK` keeps at most the requested number of results. Use `ORDER` to sort
+results independently of `TOPK`: choose `ID` or `SCORE`, then `ASC` or `DESC`.
+For example, `ORDER SCORE ASC` sorts from the lowest score to the highest, and
+`ORDER ID DESC` sorts from the highest ID to the lowest. `TOPK` without an
+`ORDER` modifier keeps the existing ascending-score order.
 
 ```text
 SELECT {x1 - x0, x1 - 2 * x0}
     ERROR ABSOLUTE
     AGGREGATION MEAN
     SCORE INVERSEONEPLUS
-    TOPK 5 DESC;
+    TOPK 5
+    ORDER SCORE DESC;
 ```
 
-For example, `SELECT zeroMAE TOPK 5 ASC;` returns up to five results with the
-lowest scores first. `SELECT zeroMAE TOPK 5;` uses the same ascending order.
+For example, `SELECT zeroMAE TOPK 5 ORDER SCORE ASC;` returns up to five results
+with the lowest scores first. `SELECT x0 ORDER ID ASC;` orders all results by
+their IDs without limiting the result count.
 
 Available arithmetic operators are `+`, `-`, `*`, `/`, and `^`. Parentheses
 group expressions. From tightest to loosest, the parser applies unary minus,

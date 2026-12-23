@@ -100,30 +100,50 @@ TEST(Query, RejectsTopKEqualToZero) {
     FunctionDB database(2);
 
     try {
-        database.search().usingFunction("zeroMAE").topK(0, std::nullopt).execute();
+        database.search().usingFunction("zeroMAE").topK(0).execute();
         FAIL();
     } catch (const std::invalid_argument &error) {
         EXPECT_STREQ(error.what(), "topK must be greater than zero");
     }
 }
 
-TEST(Query, TopKSortsAscendingAndDescending) {
+TEST(Query, OrderSortsByScoreWithoutTopK) {
     FunctionDB database(1);
     database.insert({3.0});
     database.insert({1.0});
     database.insert({2.0});
 
-    const auto ascending = database.executeQuery("SELECT x0 TOPK 2 ASC;");
+    const auto ascending = database.executeQuery("SELECT x0 ORDER SCORE ASC;");
     ASSERT_TRUE(ascending.has_value());
-    ASSERT_EQ(ascending->size(), 2);
+    ASSERT_EQ(ascending->size(), 3);
     EXPECT_DOUBLE_EQ((*ascending)[0].score(), 1.0);
     EXPECT_DOUBLE_EQ((*ascending)[1].score(), 2.0);
 
-    const auto descending = database.executeQuery("SELECT x0 TOPK 2 DESC;");
+    const auto descending = database.executeQuery("SELECT x0 ORDER SCORE DESC;");
     ASSERT_TRUE(descending.has_value());
-    ASSERT_EQ(descending->size(), 2);
+    ASSERT_EQ(descending->size(), 3);
     EXPECT_DOUBLE_EQ((*descending)[0].score(), 3.0);
     EXPECT_DOUBLE_EQ((*descending)[1].score(), 2.0);
+}
+
+TEST(Query, OrderSortsByIdAndCanBeCombinedWithTopK) {
+    FunctionDB database(1);
+    database.insert({30.0});
+    database.insert({10.0});
+    database.insert({20.0});
+
+    const auto ascending = database.executeQuery("SELECT x0 ORDER ID ASC;");
+    ASSERT_TRUE(ascending.has_value());
+    ASSERT_EQ(ascending->size(), 3);
+    EXPECT_EQ((*ascending)[0].point().id, 0);
+    EXPECT_EQ((*ascending)[1].point().id, 1);
+    EXPECT_EQ((*ascending)[2].point().id, 2);
+
+    const auto descending = database.executeQuery("SELECT x0 TOPK 2 ORDER ID DESC;");
+    ASSERT_TRUE(descending.has_value());
+    ASSERT_EQ(descending->size(), 2);
+    EXPECT_EQ((*descending)[0].point().id, 2);
+    EXPECT_EQ((*descending)[1].point().id, 1);
 }
 
 TEST(Query, RejectsNonFiniteThreshold) {

@@ -100,7 +100,11 @@ void QueryExecutor::applySelectOptions(Query &query, const SelectStatementAST &s
     }
 
     if (selectAST.topK) {
-        query.topK(selectAST.topK->k, selectAST.topK->orderMethod.value_or(Order::Ascending));
+        query.topK(selectAST.topK->k);
+    }
+
+    if (selectAST.order) {
+        query.orderBy(selectAST.order->field, selectAST.order->direction);
     }
 
     if (selectAST.predicate) {

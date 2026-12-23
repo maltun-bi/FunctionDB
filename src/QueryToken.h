@@ -10,6 +10,8 @@
     X(Function, "FUNCTION")                                                                        \
     X(Where, "WHERE")                                                                              \
     X(TopK, "TOPK")                                                                                \
+    X(Order, "ORDER")                                                                              \
+    X(Id, "ID")                                                                                    \
     X(Desc, "DESC")                                                                                \
     X(Asc, "ASC")                                                                                  \
     X(UpperThreshold, "UPPERTHRESHOLD")                                                            \

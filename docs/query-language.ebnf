@@ -18,6 +18,7 @@ function-expression     = identifier, [ parameter-list ]
 
 select-modifier          = similarity-option
                          | topk-option
+                         | order-option
                          | upper-threshold-option
                          | lower-threshold-option
                          | where-clause ;
@@ -25,7 +26,8 @@ similarity-option        = error-option | score-option | aggregation-option ;
 error-option             = "ERROR", ( "NONE" | "ABSOLUTE" | "SQUARED" ) ;
 score-option             = "SCORE", ( "NONE" | "INVERSEONEPLUS" ) ;
 aggregation-option       = "AGGREGATION", ( "SUM" | "MEAN" | "MAXIMUM" | "MINIMUM" ) ;
-topk-option              = "TOPK", integer, [ ( "ASC" | "DESC" ) ] ;
+topk-option              = "TOPK", integer ;
+order-option             = "ORDER", ( "ID" | "SCORE" ), ( "ASC" | "DESC" ) ;
 upper-threshold-option   = "UPPERTHRESHOLD", number ;
 lower-threshold-option   = "LOWERTHRESHOLD", number ;
 where-clause             = "WHERE", predicate ;

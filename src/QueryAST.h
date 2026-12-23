@@ -86,13 +86,18 @@ struct SimilarityOptionsAST {
 
 struct TopKAST {
     std::size_t k;
-    std::optional<Order> orderMethod;
+};
+
+struct OrderAST {
+    OrderField field;
+    Order direction;
 };
 
 struct SelectStatementAST {
     std::vector<FunctionExpressionAST> functions;
     std::optional<PredicatePtr> predicate;
     std::optional<TopKAST> topK;
+    std::optional<OrderAST> order;
     std::optional<double> upperThreshold;
     std::optional<double> lowerThreshold;
     SimilarityOptionsAST similarityOptions;
