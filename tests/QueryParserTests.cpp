@@ -77,6 +77,19 @@ TEST(QueryParser, ParsesNamedParametersAndCompoundPredicates) {
     EXPECT_EQ(select.topK->k, 2);
 }
 
+TEST(QueryParser, ParsesIndependentOrderModifier) {
+    QueryAST ast = parseQuery("SELECT x0 ORDER ID DESC;");
+    const auto &select = std::get<SelectStatementAST>(ast.statement);
+
+    ASSERT_TRUE(select.order.has_value());
+    EXPECT_EQ(select.order->field, OrderField::Id);
+    EXPECT_EQ(select.order->direction, Order::Descending);
+    EXPECT_FALSE(select.topK.has_value());
+
+    EXPECT_THROW(parseQuery("SELECT x0 ORDER SCORE;"), ParserError);
+    EXPECT_THROW(parseQuery("SELECT x0 TOPK 2 ASC;"), ParserError);
+}
+
 TEST(QueryParser, ParsesRegisteredFunctionAndTracksParameters) {
     QueryAST ast = parseQuery("REGISTER FUNCTION p0 * p0 - p1 ERROR ABSOLUTE SCORE INVERSEONEPLUS "
                               "AGGREGATION SUM fit;");
