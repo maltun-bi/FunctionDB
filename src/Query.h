@@ -12,6 +12,7 @@
 class FunctionDB;
 
 enum class Order { Ascending, Descending };
+enum class OrderField { Id, Score };
 
 class SearchResult {
   public:
@@ -35,7 +36,8 @@ class Query {
     Query &usingFunction(SimilarityFunction function);
     Query &upperThreshold(double value);
     Query &lowerThreshold(double value);
-    Query &topK(std::size_t count, std::optional<Order> order);
+    Query &topK(std::size_t count);
+    Query &orderBy(OrderField field, Order order);
     Query &withParameters(std::vector<double> parameters);
     Query &where(PredicateFunction predicate);
 
@@ -51,6 +53,7 @@ class Query {
     double lowerThreshold_ = std::numeric_limits<double>::lowest();
     std::optional<std::size_t> topK_;
     Order order_ = Order::Ascending;
+    std::optional<OrderField> orderField_;
     std::size_t functionSelectionCount_ = 0;
 
     void validateQuery() const;

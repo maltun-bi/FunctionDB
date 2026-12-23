@@ -94,6 +94,14 @@ void QueryParser::parseSelect() {
             selectAST.topK = parseTopK();
             break;
 
+        case TokenType::Order:
+            if (selectAST.order.has_value()) {
+                throw ParserError("Order modifier specified more than once", token.line,
+                                  token.column);
+            }
+            selectAST.order = parseOrder();
+            break;
+
         case TokenType::UpperThreshold:
             if (selectAST.upperThreshold.has_value()) {
                 throw ParserError("Upper Threshold modifier specified more than once", token.line,
@@ -263,7 +271,7 @@ TopKAST QueryParser::parseTopK() {
     std::string word = expect(TokenType::Number).word;
     std::size_t value;
 
-    TopKAST topKAST;
+    TopKAST topKAST{};
 
     const auto [ptr, ec] = std::from_chars(word.data(), word.data() + word.size(), value);
 
@@ -273,13 +281,34 @@ TopKAST QueryParser::parseTopK() {
 
     topKAST.k = value;
 
-    if (match(TokenType::Asc)) {
-        topKAST.orderMethod = Order::Ascending;
-    } else if (match(TokenType::Desc)) {
-        topKAST.orderMethod = Order::Descending;
+    return topKAST;
+}
+
+OrderAST QueryParser::parseOrder() {
+    const QueryToken &field = current();
+    OrderField orderField;
+
+    switch (advance().type) {
+    case TokenType::Id:
+        orderField = OrderField::Id;
+        break;
+    case TokenType::Score:
+        orderField = OrderField::Score;
+        break;
+    default:
+        throw ParserError("Invalid order field '" + field.word + "'", field.line, field.column);
     }
 
-    return topKAST;
+    const QueryToken &direction = current();
+    if (match(TokenType::Asc)) {
+        return {orderField, Order::Ascending};
+    }
+    if (match(TokenType::Desc)) {
+        return {orderField, Order::Descending};
+    }
+
+    throw ParserError("Expected 'ASC' or 'DESC' after order field", direction.line,
+                      direction.column);
 }
 
 double QueryParser::parseThresholdValue() { return parseNumber(); }

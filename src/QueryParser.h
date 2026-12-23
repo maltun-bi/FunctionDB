@@ -37,6 +37,7 @@ class QueryParser {
     Aggregation parseAggregation();
 
     TopKAST parseTopK();
+    OrderAST parseOrder();
     double parseThresholdValue();
 
     double parseNumber();
